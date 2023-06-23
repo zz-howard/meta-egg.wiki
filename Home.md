@@ -82,8 +82,9 @@ meta-egg生成新工程后，会生成文件 `_manifest/<project_name>.xml` 。m
         - **_TIME_DELETE** 代表删除时间，会被设置为软删除标记，NULL表示未删除，有时间值代表已删除
     - **unsigned** 代表数值型字段是否无符号
     - **required** 代表字段是否必填，是则非NULL
-    - **index** 代表是否创建普通索引(不可跟unique同时为true)
-    - **unique** 代表是否创建唯一索引(不可跟index同时为true)
+    - **index** 代表是否创建普通索引(不可跟unique/fulltext同时为true)
+    - **unique** 代表是否创建唯一索引(不可跟index/fulltext同时为true)
+    - **fulltext** 代表是否创建全文索引(不可跟index/unique同时为true)
     - **insert_default** 代表默认值
 - **foreign_key** 代表外链关系
     - **table** 指定外链到哪个数据库表的主键
@@ -91,6 +92,9 @@ meta-egg生成新工程后，会生成文件 `_manifest/<project_name>.xml` 。m
     - **index_column** 联合索引所包含的索引
         - **name** 相应的字段名
 - **unique** 联合唯一索引
+    - **index_column** 联合索引所包含的索引
+        - **name** 相应的字段名
+- **fulltext** 联合全文索引
     - **index_column** 联合索引所包含的索引
         - **name** 相应的字段名
 
